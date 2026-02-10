@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: budgetingApp
+  datasource:
+    # file-based H2 DB (persistent in project 'data' folder)
+    # Use DB_CLOSE_DELAY to keep DB available; avoid AUTO_SERVER+DB_CLOSE_ON_EXIT combos
+    url: jdbc:h2:file:./data/budgetdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
